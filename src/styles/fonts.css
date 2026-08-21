@@ -1,0 +1,49 @@
+/* Per-language font selection. fonts.generated.css declares the actual
+   @font-face rules (self-hosted, offline); this file just picks the right
+   family for the language currently active, via the `lang` attribute
+   LanguageSwitcher.jsx sets on <html> whenever i18next's language changes.
+
+   Each stack leads with the script-specific family, falls back to 'Noto
+   Sans' for any Latin characters/digits/punctuation mixed into that
+   language's text (numerals in this app are always Western Arabic digits,
+   never localized digit shapes, so Latin coverage is enough), then to the
+   system sans-serif stack as a last resort if a font file ever fails to
+   load. */
+
+:root {
+  --font-sans: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+html[lang='hi'],
+html[lang='mr'] {
+  --font-sans: 'Noto Sans Devanagari', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+html[lang='bn'] {
+  --font-sans: 'Noto Sans Bengali', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+html[lang='te'] {
+  --font-sans: 'Noto Sans Telugu', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+html[lang='ta'] {
+  --font-sans: 'Noto Sans Tamil', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+html[lang='gu'] {
+  --font-sans: 'Noto Sans Gujarati', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+html[lang='kn'] {
+  --font-sans: 'Noto Sans Kannada', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+html[lang='ml'] {
+  --font-sans: 'Noto Sans Malayalam', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+/* Urdu: Nastaliq specifically (see fonts.generated.css's comment on why),
+   and right-to-left — dir="rtl" is set alongside lang="ur" by
+   LanguageSwitcher.jsx. See theme.css's "RTL support" section for what's
+   mirrored for this and what's explicitly out of scope (chart internals). */
+html[lang='ur'] {
+  --font-sans: 'Noto Nastaliq Urdu', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+}

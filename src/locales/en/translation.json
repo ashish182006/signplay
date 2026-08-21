@@ -1,0 +1,205 @@
+{
+  "nav": {
+    "learnPractice": "Learn & Practice",
+    "dashboard": "Dashboard",
+    "achievements": "Achievements",
+    "main": "Main"
+  },
+  "language": {
+    "switcherAria": "Choose language",
+    "label": "Language"
+  },
+  "common": {
+    "loading": "Loading…",
+    "somethingWrong": "Something went wrong",
+    "unexpectedError": "Unexpected error.",
+    "retry": "Retry",
+    "nothingHere": "Nothing here yet"
+  },
+  "words": {
+    "hello": "Hello",
+    "thank_you": "Thank you",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "patience": "Patience",
+    "positive": "Positive",
+    "experience": "Experience",
+    "bye": "Bye",
+    "good": "Good",
+    "sentence": "Sentence"
+  },
+  "practice": {
+    "cameraFeedAria": "Your camera feed with a live skeleton overlay",
+    "startingCamera": "Starting camera…",
+    "recording": "Recording…",
+    "trackingUnavailable": "Skeleton tracking unavailable",
+    "startSign": "Start Sign (3s)",
+    "loadingTracker": "Loading tracker…",
+    "recordingProgressAria": "Recording progress",
+    "referenceHeading": "Reference: {{word}}",
+    "yourCamera": "Your camera",
+    "loadingModel": "Loading model…",
+    "predicting": "Predicting…",
+    "wordPickerAria": "Choose a word to practice",
+    "referenceAria": "Reference sign for \"{{word}}\"",
+    "noReferenceYet": "No reference available yet",
+    "noReferenceHelp": "Add a local clip for \"{{word}}\" at <code>{{clip}}</code>, or record a reference trajectory with the Reference Recorder tool.",
+    "clipPlaceholder": "/clips/…mp4",
+    "skeletonAria": "Skeleton animation of the reference sign",
+    "skeletonFallbackTag": "Skeleton preview (no video file for this word)",
+    "unknownSign": "Unknown sign",
+    "confidenceSuffix": "{{percent}} confidence",
+    "matchesWord": "Matches the word you practiced ✓",
+    "practicingWord": "You were practicing \"{{word}}\""
+  },
+  "coaching": {
+    "meters": {
+      "position": "Hand position",
+      "speed": "Speed",
+      "orientation": "Orientation",
+      "accuracy": "Accuracy",
+      "shape": "Movement shape"
+    },
+    "heuristicNote": "No reference recording for this word yet, so position/speed/orientation below are estimated from your motion alone (no specific direction to give) — record a reference to unlock precise feedback.",
+    "focusNext": "Focus on this next",
+    "phase": {
+      "start": "start",
+      "middle": "middle",
+      "end": "end"
+    },
+    "position": {
+      "noData": "Couldn't compare hand position — keep your hand visible for the whole recording.",
+      "spotOn": "Hand position is spot on.",
+      "tooLow": "Your hand is too low — raise it toward your forehead.",
+      "tooHigh": "Your hand is too high — lower it a little.",
+      "moveRight": "Move your hand more to the right.",
+      "moveLeft": "Move your hand more to the left."
+    },
+    "orientation": {
+      "noData": "Couldn't compare orientation — keep your hand visible for the whole recording.",
+      "good": "Good orientation.",
+      "rotateOutward": "Rotate your palm to face outward more.",
+      "rotateInward": "Rotate your palm to face inward a bit.",
+      "tiltDown": "Tilt your hand slightly down.",
+      "tiltUp": "Tilt your hand slightly up.",
+      "rotateRight": "Rotate your hand slightly to the right.",
+      "rotateLeft": "Rotate your hand slightly to the left."
+    },
+    "speed": {
+      "good": "Good pace.",
+      "tooFast": "You're signing too fast — slow down, especially at the {{phase}}.",
+      "tooSlow": "Too slow — make the motion crisper, especially at the {{phase}}."
+    },
+    "shape": {
+      "matches": "The movement shape matches well.",
+      "smaller": "Your motion path is close, but the movement is smaller than the reference — make it bigger and more deliberate.",
+      "larger": "Your motion path is close, but the movement is larger than the reference — try a more compact motion.",
+      "different": "Your motion path is a bit different from the reference — rewatch the reference clip and try to match its overall shape.",
+      "noReference": "Add a reference recording for this word to get shape-matching feedback."
+    },
+    "heuristic": {
+      "position": {
+        "noHand": "No hand detected — try again with your hand clearly in frame.",
+        "reasonable": "Hand position looks reasonable.",
+        "tooFar": "Your hand is reaching quite far from your body — bring it a bit closer in.",
+        "tooClose": "Your hand is staying close to your body — extend the motion out a bit more."
+      },
+      "speed": {
+        "noMotion": "No motion detected.",
+        "tooFast": "You're moving quite fast — try slowing down a little.",
+        "tooSlow": "Try a bit more energy in the motion."
+      },
+      "orientation": {
+        "noMotion": "No motion detected.",
+        "good": "Orientation stayed steady and controlled.",
+        "unsteady": "Try keeping your hand orientation steadier through the motion."
+      }
+    },
+    "errors": {
+      "noHandDetected": "No hand was detected anywhere in that recording (or your upper body/shoulders were out of frame for those moments) — try again with your hand(s) and shoulders clearly in frame."
+    }
+  },
+  "dashboard": {
+    "emptyTitle": "No practice data yet",
+    "emptySubtitle": "Head to \"{{learnPractice}}\" and record an attempt — your stats will show up here immediately.",
+    "clearConfirm": "Clear all practice data stored in this browser? This cannot be undone.",
+    "clearButton": "Clear practice data",
+    "signsLearned": "Signs learned",
+    "signsLearnedSub": "at least one attempt logged",
+    "totalAttempts": "Total attempts",
+    "bestAccuracy": "Best accuracy",
+    "bestAccuracySub": "single best attempt",
+    "averageScore": "Average score",
+    "averageScoreSub": "across all attempts",
+    "currentStreak": "Current streak",
+    "chartAccuracyTitle": "Confidence over time",
+    "chartAccuracyCaption": "Score of each attempt, most recent last",
+    "chartPerSignTitle": "Per-sign accuracy",
+    "chartPerSignCaption": "Best score for each sign practiced",
+    "chartAttemptsTitle": "Attempts per day",
+    "chartAttemptsCaption": "Practice volume, last 21 active days",
+    "chartCoachingTitle": "Coaching signals",
+    "chartCoachingCaption": "Average of the 4 signals across every attempt",
+    "average": "Average"
+  },
+  "charts": {
+    "noAttemptsTitle": "No attempts yet",
+    "noAttemptsSubtitle": "Practice a sign to start the trend line.",
+    "noActivityTitle": "No activity yet",
+    "noActivitySubtitle": "Daily practice volume will appear here.",
+    "noSignsTitle": "No signs attempted yet",
+    "noSignsSubtitle": "Best accuracy per sign will appear here.",
+    "noSignalTitle": "No signal data yet",
+    "noSignalSubtitle": "Complete an attempt to see the skill breakdown.",
+    "accuracySeries": "Accuracy",
+    "attemptsSeries": "Attempts",
+    "bestAccuracySeries": "Best accuracy",
+    "attemptSuffix_one": "{{count}} attempt",
+    "attemptSuffix_other": "{{count}} attempts",
+    "axisPosition": "Position",
+    "axisSpeed": "Speed",
+    "axisOrientation": "Orientation",
+    "axisAccuracy": "Accuracy"
+  },
+  "achievements": {
+    "title": "Badges",
+    "earnedCount": "{{count}} of {{total}} earned",
+    "streakActive": "Current practice streak — keep it going!",
+    "streakInactive": "Practice today to start a streak.",
+    "day_one": "{{count}} day",
+    "day_other": "{{count}} days",
+    "unlocked": "Badge unlocked!",
+    "badges": {
+      "first_steps": { "label": "First Steps", "description": "Complete your first practice attempt." },
+      "warmed_up": { "label": "Getting Warmed Up", "description": "Complete 10 practice attempts." },
+      "dedicated": { "label": "Dedicated Learner", "description": "Complete 50 practice attempts." },
+      "century": { "label": "Century", "description": "Complete 100 practice attempts." },
+      "word_explorer": { "label": "Polyglot Hands", "description": "Practice all {{count}} words at least once." },
+      "perfect_sign": { "label": "Perfect Form", "description": "Score 95% or higher on any attempt." },
+      "flawless_five": { "label": "Flawless Five", "description": "5 different signs each scored 90% or higher (best attempt)." },
+      "high_achiever": { "label": "High Achiever", "description": "Keep an 80%+ average across all attempts." },
+      "consistent": { "label": "Consistent", "description": "5 attempts in a row (any signs) each scoring above 70%." },
+      "speed_demon": { "label": "Speed Demon", "description": "Nail a sign's speed signal at 90% or higher." },
+      "steady_hands": { "label": "Steady Hands", "description": "Score 90% or higher on a sign's orientation signal." },
+      "comeback": { "label": "Comeback", "description": "Improve a sign's best score by 20 percentage points or more from an earlier attempt." },
+      "early_bird": { "label": "Early Bird", "description": "Practice before 9am, device time." },
+      "streak_3": { "label": "3-Day Streak", "description": "Practice 3 days in a row." },
+      "streak_7": { "label": "Week Warrior", "description": "Practice 7 days in a row." }
+    }
+  },
+  "recorder": {
+    "title": "Reference Recorder",
+    "intro": "Not part of the learner-facing app — an authoring tool for you. Record your cleanest take of a sign to produce that word's reference trajectory, used for the offline skeleton fallback and specific coaching feedback. Save the downloaded file as <code>{{path}}</code> and reload the app.",
+    "wordLabel": "Word",
+    "record": "Record",
+    "previewExport": "Preview & export",
+    "recordPrompt": "Record a take to preview it here.",
+    "download": "Download {{filename}}",
+    "copied": "Copied!",
+    "copy": "Copy JSON"
+  },
+  "errors": {
+    "cameraUnsupported": "This browser does not support camera access (getUserMedia)."
+  },
+  "demoBanner": "DEMO MODE — no trained model found at {{path}}, so predictions are simulated. Drop a real model in to go live (see {{readmePath}})."
+}

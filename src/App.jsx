@@ -1,0 +1,25 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { ModelProvider } from './context/ModelContext'
+import { Layout } from './components/layout/Layout'
+import LearnPracticePage from './pages/LearnPracticePage'
+import DashboardPage from './pages/DashboardPage'
+import AchievementsPage from './pages/AchievementsPage'
+import ReferenceRecorderPage from './pages/ReferenceRecorderPage'
+
+export default function App() {
+  return (
+    <ModelProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/" element={<LearnPracticePage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/achievements" element={<AchievementsPage />} />
+            {/* Authoring tool, deliberately not in the tab nav — see ReferenceRecorderPage's header comment. */}
+            <Route path="/reference-recorder" element={<ReferenceRecorderPage />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </ModelProvider>
+  )
+}

@@ -1,0 +1,903 @@
+/* SignPlay design tokens.
+   Brand colors are sky-blue (#5B9BD5) + cream (#FBF6EC). #5B9BD5 measures
+   ~2.75:1 against the cream surface, under the 3:1 mark-contrast floor, so
+   it's reserved for large decorative surfaces (nav, chips) paired with
+   dark-navy/white text rather than small text or thin chart marks. Chart
+   marks and text-on-blue use the darker steps below, hand-checked against
+   WCAG contrast math to clear ~4-5.5:1. */
+
+:root {
+  color-scheme: light;
+
+  --brand-sky: #5b9bd5;
+  --brand-sky-dark: #2e6da4; /* buttons, nav, focus rings — ~5.5:1 with white text */
+  --brand-cream: #fbf6ec;
+
+  --surface-page: #f5efe0;
+  --surface-card: var(--brand-cream);
+  --surface-sunken: #f0e9d8;
+  --surface-inverse: var(--brand-sky-dark);
+
+  --ink-primary: #16324f; /* ~12:1 on cream */
+  --ink-secondary: #3d5266; /* ~7:1 on cream */
+  --ink-muted: #6b7686; /* ~4.6:1, labels/axis only, never body text */
+  --ink-inverse: #ffffff;
+
+  --chart-surface: var(--brand-cream);
+  --chart-mark-primary: #3d7db8;
+  --chart-mark-secondary: #eb6834;
+  --chart-mark-tertiary: #1baf7a;
+  --chart-mark-quaternary: #4a3aa7;
+  --chart-grid: #e3d9c4;
+  --chart-axis: #b9ac8e;
+
+  --status-good: #0ca30c;
+  --status-warning: #b8790a;
+  --status-critical: #d03b3b;
+  --status-demo: #8a5a06;
+
+  --border-hairline: rgba(22, 50, 79, 0.12);
+  --shadow-card: 0 1px 2px rgba(22, 50, 79, 0.06), 0 4px 16px rgba(22, 50, 79, 0.08);
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* --font-sans is defined in fonts.css (per-language selection, self-hosted Noto families) */
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--surface-page);
+  color: var(--ink-primary);
+  font-size: 16px;
+  /* 1.5 rather than the browser default (~1.2): Devanagari/Bengali/Telugu/
+     Tamil/Gujarati vowel marks sit above/below the baseline and get visually
+     clipped at tighter line-heights — this is a safe, comfortable value for
+     every bundled script (including Latin), not an Indic-only workaround. */
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: var(--brand-sky-dark);
+}
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+p {
+  margin: 0;
+}
+button,
+input,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--brand-sky-dark);
+  outline-offset: 2px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- App shell ---------- */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 28px;
+  background: var(--surface-inverse);
+  color: #fff;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--brand-cream);
+  color: var(--brand-sky-dark);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.tab-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.tab-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.tab-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+.tab-link.active {
+  background: var(--brand-cream);
+  color: var(--brand-sky-dark);
+}
+
+/* ---------- Language switcher ---------- */
+
+.language-switcher {
+  position: relative;
+}
+.language-switcher-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+.language-switcher-trigger:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.language-switcher-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  min-width: 160px;
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(22, 50, 79, 0.22);
+  border: 1px solid var(--border-hairline);
+}
+.language-switcher-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.language-switcher-menu button:hover {
+  background: var(--surface-sunken);
+}
+.language-switcher-menu button.active {
+  background: var(--brand-sky-dark);
+  color: #fff;
+}
+
+.page-content {
+  padding: 24px 28px 48px;
+  flex: 1;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.app-footer {
+  padding: 18px 28px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  border-top: 1px solid var(--border-hairline);
+  background: var(--brand-cream);
+}
+.app-footer strong {
+  color: var(--ink-primary);
+}
+
+/* ---------- Demo mode banner ---------- */
+
+.demo-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(184, 121, 10, 0.14);
+  color: var(--status-demo);
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+  border: 1px solid rgba(184, 121, 10, 0.3);
+}
+.demo-banner .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--status-demo);
+  flex: none;
+}
+
+/* ---------- Cards / grid ---------- */
+
+.card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-card .stat-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.stat-card .stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  font-variant-numeric: proportional-nums;
+}
+.stat-card .stat-sub {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+@media (max-width: 1100px) {
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.chart-card h3 {
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+.chart-card .chart-caption {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 32px 0 14px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.section-heading h2 {
+  font-size: 1.05rem;
+}
+.section-heading p {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn-primary {
+  border: none;
+  background: var(--brand-sky-dark);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 12px 22px;
+  border-radius: var(--radius-md);
+}
+.btn-primary:hover:not(:disabled) {
+  background: #275f8f;
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-secondary {
+  border: 1px solid var(--border-hairline);
+  background: #fff;
+  color: var(--ink-primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-sunken);
+}
+.btn-danger {
+  border: none;
+  background: rgba(208, 59, 59, 0.12);
+  color: #8f2626;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+}
+.btn-danger:hover:not(:disabled) {
+  background: rgba(208, 59, 59, 0.22);
+}
+
+.select {
+  border: 1px solid var(--border-hairline);
+  background: #fff;
+  color: var(--ink-primary);
+  border-radius: var(--radius-md);
+  padding: 9px 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ---------- Tables ---------- */
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.data-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  font-weight: 700;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+.data-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-hairline);
+  font-variant-numeric: tabular-nums;
+}
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.data-table tbody tr:hover {
+  background: var(--surface-sunken);
+}
+.rank-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 0.78rem;
+  background: var(--surface-sunken);
+  color: var(--ink-secondary);
+}
+
+/* ---------- States ---------- */
+
+.state-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 48px 20px;
+  color: var(--ink-secondary);
+}
+.state-block.error {
+  color: #7a2222;
+}
+.state-block .state-title {
+  font-weight: 700;
+  color: var(--ink-primary);
+  font-size: 1.05rem;
+}
+.spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid var(--surface-sunken);
+  border-top-color: var(--brand-sky-dark);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Practice layout ---------- */
+
+.word-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.word-chip {
+  border: 1px solid var(--border-hairline);
+  background: #fff;
+  color: var(--ink-primary);
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.word-chip:hover {
+  background: var(--surface-sunken);
+}
+.word-chip.active {
+  background: var(--brand-sky-dark);
+  border-color: var(--brand-sky-dark);
+  color: #fff;
+}
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .practice-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-sunken);
+}
+.video-frame.portrait {
+  aspect-ratio: 9 / 16;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.video-frame iframe,
+.video-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  object-fit: cover;
+}
+.video-frame.mirrored video,
+.video-frame.mirrored canvas {
+  transform: scaleX(-1);
+}
+.video-frame canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  padding: 20px;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.motion-desc {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  background: var(--surface-sunken);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+}
+
+.skeleton-fallback-tag {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(22, 50, 79, 0.72);
+  color: #fff;
+}
+
+.record-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.record-progress {
+  flex: 1;
+  min-width: 120px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+.record-progress-fill {
+  height: 100%;
+  background: var(--status-critical);
+  transition: width 0.1s linear;
+}
+
+/* ---------- Prediction result ---------- */
+
+.prediction-result {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.prediction-word {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+.prediction-word.unknown {
+  color: var(--ink-muted);
+}
+.confidence-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 0.85rem;
+  background: rgba(12, 163, 12, 0.14);
+  color: #0a6e0a;
+}
+.confidence-badge.low {
+  background: rgba(184, 121, 10, 0.16);
+  color: #8a5a06;
+}
+.confidence-badge.wrong {
+  background: rgba(208, 59, 59, 0.14);
+  color: #8f2626;
+}
+
+/* ---------- Coaching meters ---------- */
+
+.meters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.meter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.meter-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+.meter-track {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+.meter-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--chart-mark-primary);
+  transition: width 0.3s ease;
+}
+.meter-tip {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.coaching-mode-note {
+  font-size: 0.8rem;
+  color: var(--status-demo);
+  background: rgba(184, 121, 10, 0.1);
+  border: 1px solid rgba(184, 121, 10, 0.25);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  margin: 12px 0 0;
+}
+
+.shape-tip-row {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.focus-callout {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(46, 109, 164, 0.08);
+  border: 1px solid rgba(46, 109, 164, 0.25);
+}
+.focus-callout-badge {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: var(--brand-sky-dark);
+  color: #fff;
+}
+.focus-callout strong {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+.focus-callout p {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+/* ---------- Achievements ---------- */
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+.badge-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px;
+  opacity: 0.5;
+  filter: grayscale(0.6);
+}
+.badge-card.achieved {
+  opacity: 1;
+  filter: none;
+  border-color: rgba(46, 109, 164, 0.3);
+}
+.badge-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+.badge-card h4 {
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+.badge-card p {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.streak-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.streak-hero .flame {
+  font-size: 3rem;
+}
+.streak-hero .streak-count {
+  font-size: 2.4rem;
+  font-weight: 800;
+}
+.streak-hero .streak-label {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+/* ---------- Badge unlock celebration ---------- */
+
+.badge-toast-stack {
+  position: fixed;
+  top: 84px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(340px, calc(100vw - 40px));
+}
+
+.badge-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--brand-cream);
+  border: 1px solid rgba(46, 109, 164, 0.35);
+  box-shadow: 0 8px 24px rgba(22, 50, 79, 0.22);
+  cursor: pointer;
+  animation: badge-toast-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), badge-toast-glow 1.4s ease-out 0.45s;
+}
+
+.badge-toast-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+  animation: badge-toast-icon-pop 0.6s ease-out;
+}
+
+.badge-toast-kicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand-sky-dark);
+}
+
+.badge-toast strong {
+  font-size: 0.95rem;
+  color: var(--ink-primary);
+}
+
+@keyframes badge-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes badge-toast-icon-pop {
+  0% {
+    transform: scale(0.4) rotate(-15deg);
+  }
+  60% {
+    transform: scale(1.25) rotate(8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes badge-toast-glow {
+  0% {
+    box-shadow: 0 8px 24px rgba(22, 50, 79, 0.22), 0 0 0 0 rgba(46, 109, 164, 0.5);
+  }
+  100% {
+    box-shadow: 0 8px 24px rgba(22, 50, 79, 0.22), 0 0 0 14px rgba(46, 109, 164, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-toast,
+  .badge-toast-icon {
+    animation: none;
+  }
+}
+
+/* ---------- RTL support ---------- */
+
+/* LanguageSwitcher.jsx sets dir="rtl" on <html> for right-to-left languages
+   (Urdu, so far). Most of this app needs nothing extra: text-align defaults
+   to `start` (which already follows `dir`), and flexbox rows with the
+   default `flex-direction: row` already visually reverse under RTL in every
+   modern browser — the nav links, the focus callout, the meter labels, etc.
+   all mirror correctly with zero CSS changes. What's below is only the
+   handful of rules that hardcode a physical left/right/translateX and so
+   don't auto-mirror: absolutely-positioned elements, and the toast's slide-
+   in direction.
+
+   Explicitly OUT of scope: recharts renders its own SVG layout internally
+   and has no dir-awareness, so the 4 dashboard charts (axes, tooltips, the
+   per-sign bar order) stay left-to-right even when the surrounding page is
+   RTL. Full chart mirroring would mean per-chart manual coordinate flips,
+   which is a real (and separately schedulable) chunk of work, not a CSS
+   fix — flagged here rather than silently left half-done. */
+
+[dir='rtl'] .language-switcher-menu {
+  right: auto;
+  left: 0;
+}
+
+[dir='rtl'] .skeleton-fallback-tag {
+  left: auto;
+  right: 10px;
+}
+
+[dir='rtl'] .badge-toast-stack {
+  right: auto;
+  left: 20px;
+}
+
+[dir='rtl'] .badge-toast {
+  animation-name: badge-toast-in-rtl, badge-toast-glow;
+}
+
+@keyframes badge-toast-in-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(-24px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}

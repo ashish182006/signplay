@@ -3,6 +3,19 @@ import { createHolisticDetector } from '../lib/holisticDetector'
 import { emaSmoothLandmarks } from '../lib/ema'
 import { extractRawLandmarks } from '../lib/preprocess'
 
+// Detection now runs on a mirrored copy of the frame (see holisticDetector.js's
+// MIRRORING comment), so result landmarks come back in mirrored-x space. The
+// overlay canvas draws on top of the still-unmirrored <video> element (CSS
+// mirrors the whole .video-frame container for display), so points used for
+// drawing need their x flipped back to line up with what's actually on
+// screen. This is display-only — extractRawLandmarks(result) below, which
+// feeds preprocess.js and the backend, is untouched and correctly keeps the
+// mirrored-space (now training-matching) coordinates.
+function mirrorXForDisplay(landmarks) {
+  if (!landmarks) return null
+  return landmarks.map((p) => ({ x: 1 - p.x, y: p.y, z: p.z }))
+}
+
 /**
  * Runs HolisticLandmarker over `videoRef`'s stream continuously while
  * `active`. Two separate outputs, deliberately kept apart:
@@ -59,9 +72,9 @@ export function useHolisticStream(videoRef, { active }) {
           recordingRef.current.push(extractRawLandmarks(result))
         }
 
-        const left = result.leftHandLandmarks?.[0] ?? null
-        const right = result.rightHandLandmarks?.[0] ?? null
-        const pose = result.poseLandmarks?.[0] ?? null
+        const left = mirrorXForDisplay(result.leftHandLandmarks?.[0] ?? null)
+        const right = mirrorXForDisplay(result.rightHandLandmarks?.[0] ?? null)
+        const pose = mirrorXForDisplay(result.poseLandmarks?.[0] ?? null)
         overlayRef.current = {
           left: emaSmoothLandmarks(overlayRef.current.left, left),
           right: emaSmoothLandmarks(overlayRef.current.right, right),

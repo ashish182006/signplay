@@ -30,16 +30,19 @@
 // (not a 5th progress meter) that also feeds the "focus on this next"
 // prioritization alongside the other three.
 //
-// A note on left/right directions: the camera preview is shown mirrored
-// (CameraSkeletonView's `.mirrored` CSS class) for a normal selfie-view
-// experience, but the underlying landmark x,y,z coordinates come from
-// MediaPipe analyzing the RAW, unmirrored camera frame — the CSS transform
-// never touches the numbers. So "learner's raw x greater than reference's"
-// reads as *further left* on the mirrored screen the learner is actually
-// looking at, and the fix is phrased as "move right". Every place below
-// that turns an x-difference into "left"/"right" text carries this same
-// inversion — get it backwards and the app tells learners to move the
-// wrong way, so it's called out at each use, not just here.
+// A note on left/right directions: holisticDetector.js mirrors the video
+// frame before MediaPipe ever sees it (see that file's MIRRORING comment —
+// needed to match the handedness convention the training data was captured
+// under), so landmark x-coordinates already live in the same left/right
+// space the learner sees on screen: no inversion needed here. "Learner's x
+// greater than reference's" simply reads as *further right* on screen, and
+// the fix is phrased as "move left" — direct, not backwards. (This file
+// used to carry the opposite convention, back when detection ran on the
+// raw/unmirrored frame and only the on-screen preview was CSS-mirrored;
+// that inversion no longer applies now that mirroring happens before
+// detection instead of only at display time — get this backwards again and
+// the app tells learners to move the wrong way, so it's called out at each
+// use below, not just here.)
 
 import { HAND_DIM, RIGHT_HAND_OFFSET, unpackFrame } from './preprocess'
 import { dtwAlign } from './dtw'
@@ -112,8 +115,8 @@ function positionSignal(learnerSeq, referenceSeq, path) {
   if (Math.abs(avgDy) >= Math.abs(avgDx)) {
     return { score, tipKey: avgDy > 0 ? 'coaching.position.tooLow' : 'coaching.position.tooHigh' }
   }
-  // See file header re: mirrored display vs raw (unmirrored) coordinates.
-  return { score, tipKey: avgDx > 0 ? 'coaching.position.moveRight' : 'coaching.position.moveLeft' }
+  // See file header re: x already lives in on-screen (mirrored) space.
+  return { score, tipKey: avgDx > 0 ? 'coaching.position.moveLeft' : 'coaching.position.moveRight' }
 }
 
 const ORIENTATION_OK_MISALIGNMENT = 0.2 // 1 - cosine similarity; below this, "good"
@@ -152,7 +155,8 @@ function orientationSignal(learnerSeq, referenceSeq, path) {
   if (dominant === Math.abs(avgDy)) {
     return { score, tipKey: avgDy < 0 ? 'coaching.orientation.tiltDown' : 'coaching.orientation.tiltUp' }
   }
-  return { score, tipKey: avgDx > 0 ? 'coaching.orientation.rotateRight' : 'coaching.orientation.rotateLeft' }
+  // See file header re: x already lives in on-screen (mirrored) space.
+  return { score, tipKey: avgDx > 0 ? 'coaching.orientation.rotateLeft' : 'coaching.orientation.rotateRight' }
 }
 
 const SPEED_PHASES = [

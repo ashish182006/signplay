@@ -57,9 +57,6 @@
     "practicingWord": "ನೀವು \"{{word}}\" ಅಭ್ಯಾಸ ಮಾಡುತ್ತಿದ್ದೀರಿ",
     "replayAudioAria": "\"{{word}}\" ಗಾಗಿ ಆಡಿಯೋ ಮತ್ತೆ ಪ್ಲೇ ಮಾಡಿ"
   },
-  "tts": {
-    "toggleAria": "ಪದದ ಆಡಿಯೋ ಟಾಗಲ್ ಮಾಡಿ"
-  },
   "coaching": {
     "meters": {
       "position": "ಕೈಯ ಸ್ಥಾನ",

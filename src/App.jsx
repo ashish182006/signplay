@@ -5,8 +5,11 @@ import LearnPracticePage from './pages/LearnPracticePage'
 import DashboardPage from './pages/DashboardPage'
 import AchievementsPage from './pages/AchievementsPage'
 import ReferenceRecorderPage from './pages/ReferenceRecorderPage'
+import { useAudioUnlock } from './hooks/useAudioUnlock'
 
 export default function App() {
+  useAudioUnlock()
+
   return (
     <BackendProvider>
       <BrowserRouter>

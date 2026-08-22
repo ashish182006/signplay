@@ -52,9 +52,6 @@
     "practicingWord": "You were practicing \"{{word}}\"",
     "replayAudioAria": "Replay audio for \"{{word}}\""
   },
-  "tts": {
-    "toggleAria": "Toggle word audio"
-  },
   "coaching": {
     "meters": {
       "position": "Hand position",

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { WORDS } from '../config/words'
 import { WordPicker } from '../components/practice/WordPicker'
@@ -18,16 +18,19 @@ import { computeCoachingSignals } from '../lib/coachingSignals'
 import { slugify, translateWord } from '../lib/wordLookup'
 import { computeBadges } from '../lib/achievements'
 import { deriveProgress } from '../lib/progress'
-import { playWordAudio } from '../lib/audio'
-import { useTtsEnabled } from '../hooks/useTtsEnabled'
+import { playWordAudio, stopWordAudio } from '../lib/audio'
 
 export default function LearnPracticePage() {
   const { t, i18n } = useTranslation()
   const [selectedWord, setSelectedWord] = useState(WORDS[0]?.word ?? '')
   const { connected, reportOutcome } = useBackend()
   const { progress, addAttempt } = useAttempts()
-  const [ttsEnabled] = useTtsEnabled()
   const { sequence: referenceSequence } = useReferenceSequence(selectedWord)
+
+  // Stop any in-flight word audio if the learner navigates away from this
+  // page mid-playback (e.g. to the Dashboard tab) — nothing should keep
+  // talking over a different page.
+  useEffect(() => stopWordAudio, [])
 
   const [status, setStatus] = useState('idle') // idle | predicting | done | error
   const [prediction, setPrediction] = useState(null)
@@ -62,10 +65,11 @@ export default function LearnPracticePage() {
 
       const result = await recognizeSequence(sequence)
       reportOutcome(true)
-      // Speak the detected word — but never on "unknown"/below-threshold
-      // results (recognizeSequence() already sets isUnknown for those), and
-      // only if the learner hasn't muted word audio.
-      if (!result.isUnknown && ttsEnabled) {
+      // Speak the detected word automatically — no button, no user action
+      // beyond the one-time autoplay unlock (useAudioUnlock, wired at the
+      // app root). Never on "unknown"/below-threshold results;
+      // recognizeSequence() already sets isUnknown for those.
+      if (!result.isUnknown) {
         playWordAudio(result.label, i18n.language)
       }
       const coachingResult = computeCoachingSignals(sequence, referenceSequence, result.confidence)

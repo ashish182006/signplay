@@ -233,3 +233,69 @@ export function unpackFrame(vector) {
     hasRight: vector[RIGHT_PRESENCE_INDEX] > 0.5,
   }
 }
+
+// At least half the resampled frames must have a hand present. trimIdle()
+// already drops leading/trailing no-hand frames, but interior dropout
+// (tracking lost mid-recording) can still leave a mostly-empty capture.
+const MIN_HAND_PRESENCE_FRACTION = 0.5
+
+// Average frame-to-frame wrist displacement (normalized, shoulder-width
+// units) below which a capture counts as "no real movement" — a still pose
+// held for the whole recording, or a hand that's technically detected but
+// never actually signs. Deliberately set below coachingSignals.js's
+// SPEED_IDEAL_MIN (0.03, the *low end of a legitimately slow sign*), so
+// this only rejects captures that are essentially motionless, not just
+// slow ones — same reasoning as this file's other heuristic constants
+// (see e.g. coachingSignals.js's SHAPE_COST_SCALE comment): not
+// independently tuned against real footage yet, adjust if it ever proves
+// too strict/lenient in practice.
+const MIN_AVG_HAND_VELOCITY = 0.01
+
+/**
+ * Coarse sanity check on the final (timesteps, FRAME_DIM) sequence, run
+ * right before it would be sent to the backend — catches an obviously
+ * empty (no hand in frame) or motionless (hand present but never moves)
+ * capture locally, so it never costs a network round trip for a prediction
+ * the backend was never going to answer meaningfully. Deliberately coarse
+ * (frame-count fraction + wrist displacement, nothing sign-specific) — a
+ * gate, not a classifier.
+ */
+export function hasPlausibleSign(sequence) {
+  const total = sequence.length
+  if (!total) return false
+
+  let presentCount = 0
+  let velocitySum = 0
+  let velocityCount = 0
+  let prevWrist = null
+
+  for (const frame of sequence) {
+    const hasLeft = frame[LEFT_PRESENCE_INDEX] >= 0.5
+    const hasRight = frame[RIGHT_PRESENCE_INDEX] >= 0.5
+    if (hasLeft || hasRight) presentCount++
+
+    const points = []
+    if (hasLeft) points.push([frame[LEFT_HAND_OFFSET], frame[LEFT_HAND_OFFSET + 1], frame[LEFT_HAND_OFFSET + 2]])
+    if (hasRight) points.push([frame[RIGHT_HAND_OFFSET], frame[RIGHT_HAND_OFFSET + 1], frame[RIGHT_HAND_OFFSET + 2]])
+
+    if (points.length) {
+      const wrist = [0, 0, 0]
+      for (const p of points) {
+        wrist[0] += p[0] / points.length
+        wrist[1] += p[1] / points.length
+        wrist[2] += p[2] / points.length
+      }
+      if (prevWrist) {
+        velocitySum += Math.hypot(wrist[0] - prevWrist[0], wrist[1] - prevWrist[1], wrist[2] - prevWrist[2])
+        velocityCount++
+      }
+      prevWrist = wrist
+    } else {
+      prevWrist = null // don't count a jump across a hand-absent gap as movement
+    }
+  }
+
+  if (presentCount / total < MIN_HAND_PRESENCE_FRACTION) return false
+  if (!velocityCount || velocitySum / velocityCount < MIN_AVG_HAND_VELOCITY) return false
+  return true
+}

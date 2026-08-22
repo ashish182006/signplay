@@ -16,6 +16,7 @@ import {
   processFrame,
   trimIdle,
   resample,
+  hasPlausibleSign,
 } from './preprocess'
 
 function assert(cond, msg) {
@@ -83,6 +84,26 @@ export function runPreprocessSelfTest() {
 
   const identity = resample(Array.from({ length: 30 }, () => base), 30)
   assert(identity.every((row) => row.every((v, i) => v === base[i])), 'resample should be a no-op when n === timesteps')
+
+  // hasPlausibleSign — the pre-flight gate that stops empty/still captures
+  // from ever reaching the backend.
+  const emptySeq = Array.from({ length: 30 }, () => processFrame({ leftHandLandmarks: [], rightHandLandmarks: [], poseLandmarks: pose33 }).vector)
+  assert(hasPlausibleSign(emptySeq) === false, 'no hand in any frame -> implausible')
+
+  const stillHand = processFrame({ leftHandLandmarks: hand21, rightHandLandmarks: [], poseLandmarks: pose33 }).vector
+  const stillSeq = Array.from({ length: 30 }, () => stillHand)
+  assert(hasPlausibleSign(stillSeq) === false, 'hand present but never moves -> implausible (still capture)')
+
+  const movingSeq = Array.from({ length: 30 }, (_, i) => {
+    const shiftedHand = Array.from({ length: 21 }, (_, k) => lm(0.1 * k + i * 0.05, 0.2 * k + i * 0.05, 0.01 * k))
+    return processFrame({ leftHandLandmarks: shiftedHand, rightHandLandmarks: [], poseLandmarks: pose33 }).vector
+  })
+  assert(hasPlausibleSign(movingSeq) === true, 'hand present in every frame and moving steadily -> plausible')
+
+  const sparseSeq = Array.from({ length: 30 }, (_, i) =>
+    i < 20 ? idleFrame.vector : handFrame.vector
+  )
+  assert(hasPlausibleSign(sparseSeq) === false, 'hand present in only 10/30 frames (<50%) -> implausible even though those frames could show movement')
 
   // eslint-disable-next-line no-console
   console.log('%c[preprocess self-test] all assertions passed (146-dim layout)', 'color: #0ca30c; font-weight: bold')

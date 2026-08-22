@@ -199,7 +199,8 @@
   },
   "errors": {
     "cameraUnsupported": "This browser does not support camera access (getUserMedia).",
-    "cantReachModel": "Can't reach the recognition backend — check your connection and try again."
+    "cantReachModel": "Can't reach the recognition backend — check your connection and try again.",
+    "noSignDetected": "No sign detected — try again."
   },
   "connection": {
     "connected": "Model connected",

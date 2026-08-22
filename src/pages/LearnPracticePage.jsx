@@ -12,7 +12,7 @@ import { BadgeUnlockToastStack } from '../components/achievements/BadgeUnlockToa
 import { useBackend } from '../context/BackendContext'
 import { useAttempts } from '../hooks/useAttempts'
 import { useReferenceSequence } from '../hooks/useReferenceSequence'
-import { normalizeTrimmedSequence, resample, DEFAULT_TIMESTEPS } from '../lib/preprocess'
+import { normalizeTrimmedSequence, resample, hasPlausibleSign, DEFAULT_TIMESTEPS } from '../lib/preprocess'
 import { recognizeSequence, BackendUnreachableError } from '../lib/api'
 import { computeCoachingSignals } from '../lib/coachingSignals'
 import { slugify, translateWord } from '../lib/wordLookup'
@@ -50,6 +50,12 @@ export default function LearnPracticePage() {
     try {
       const normalized = normalizeTrimmedSequence(rawFrames)
       const sequence = resample(normalized, DEFAULT_TIMESTEPS)
+
+      if (!hasPlausibleSign(sequence)) {
+        const err = new Error('No sign detected — try again.')
+        err.i18nKey = 'errors.noSignDetected'
+        throw err
+      }
 
       const result = await recognizeSequence(sequence)
       reportOutcome(true)

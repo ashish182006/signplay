@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { ModelProvider } from './context/ModelContext'
+import { BackendProvider } from './context/BackendContext'
 import { Layout } from './components/layout/Layout'
 import LearnPracticePage from './pages/LearnPracticePage'
 import DashboardPage from './pages/DashboardPage'
@@ -8,7 +8,7 @@ import ReferenceRecorderPage from './pages/ReferenceRecorderPage'
 
 export default function App() {
   return (
-    <ModelProvider>
+    <BackendProvider>
       <BrowserRouter>
         <Routes>
           <Route element={<Layout />}>
@@ -20,6 +20,6 @@ export default function App() {
           </Route>
         </Routes>
       </BrowserRouter>
-    </ModelProvider>
+    </BackendProvider>
   )
 }

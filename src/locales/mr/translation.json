@@ -43,7 +43,6 @@
     "recordingProgressAria": "रेकॉर्डिंग प्रगती",
     "referenceHeading": "संदर्भ: {{word}}",
     "yourCamera": "तुमचा कॅमेरा",
-    "loadingModel": "मॉडेल लोड होत आहे…",
     "predicting": "अंदाज लावला जात आहे…",
     "wordPickerAria": "सरावासाठी एक शब्द निवडा",
     "referenceAria": "\"{{word}}\" साठी संदर्भ साइन",
@@ -204,7 +203,11 @@
     "copy": "JSON कॉपी करा"
   },
   "errors": {
-    "cameraUnsupported": "हा ब्राउझर कॅमेरा अ‍ॅक्सेस (getUserMedia) समर्थित करत नाही."
+    "cameraUnsupported": "हा ब्राउझर कॅमेरा अ‍ॅक्सेस (getUserMedia) समर्थित करत नाही.",
+    "cantReachModel": "ओळख बॅकएंडपर्यंत पोहोचता आले नाही — तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा."
   },
-  "demoBanner": "डेमो मोड — {{path}} येथे कोणतेही प्रशिक्षित मॉडेल आढळले नाही, त्यामुळे अंदाज सिम्युलेटेड आहेत. लाइव्ह होण्यासाठी खरे मॉडेल टाका (पहा {{readmePath}})."
+  "connection": {
+    "connected": "मॉडेल कनेक्ट झाले",
+    "offline": "मॉडेल ऑफलाइन"
+  }
 }

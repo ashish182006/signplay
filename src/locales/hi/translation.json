@@ -43,7 +43,6 @@
     "recordingProgressAria": "रिकॉर्डिंग प्रगति",
     "referenceHeading": "संदर्भ: {{word}}",
     "yourCamera": "आपका कैमरा",
-    "loadingModel": "मॉडल लोड हो रहा है…",
     "predicting": "अनुमान लगाया जा रहा है…",
     "wordPickerAria": "अभ्यास के लिए एक शब्द चुनें",
     "referenceAria": "\"{{word}}\" के लिए संदर्भ साइन",
@@ -204,7 +203,11 @@
     "copy": "JSON कॉपी करें"
   },
   "errors": {
-    "cameraUnsupported": "यह ब्राउज़र कैमरा एक्सेस (getUserMedia) समर्थित नहीं करता।"
+    "cameraUnsupported": "यह ब्राउज़र कैमरा एक्सेस (getUserMedia) समर्थित नहीं करता।",
+    "cantReachModel": "पहचान बैकएंड तक नहीं पहुंचा जा सका — अपना कनेक्शन जांचें और फिर से प्रयास करें।"
   },
-  "demoBanner": "डेमो मोड — {{path}} पर कोई प्रशिक्षित मॉडल नहीं मिला, इसलिए भविष्यवाणियाँ सिम्युलेटेड हैं। लाइव होने के लिए एक वास्तविक मॉडल डालें (देखें {{readmePath}})।"
+  "connection": {
+    "connected": "मॉडल कनेक्टेड",
+    "offline": "मॉडल ऑफ़लाइन"
+  }
 }

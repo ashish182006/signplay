@@ -6,23 +6,23 @@ import { ReferenceClip } from '../components/practice/ReferenceClip'
 import { CameraSkeletonView } from '../components/practice/CameraSkeletonView'
 import { PredictionResult } from '../components/practice/PredictionResult'
 import { CoachingMeters } from '../components/practice/CoachingMeters'
-import { DemoModeBanner } from '../components/shared/DemoModeBanner'
+import { ConnectionStatus } from '../components/shared/ConnectionStatus'
 import { Loading } from '../components/shared/StateBlocks'
 import { BadgeUnlockToastStack } from '../components/achievements/BadgeUnlockToast'
-import { useModel } from '../context/ModelContext'
+import { useBackend } from '../context/BackendContext'
 import { useAttempts } from '../hooks/useAttempts'
 import { useReferenceSequence } from '../hooks/useReferenceSequence'
 import { normalizeTrimmedSequence, resample, DEFAULT_TIMESTEPS } from '../lib/preprocess'
-import { predict } from '../lib/tfModel'
+import { recognizeSequence, BackendUnreachableError } from '../lib/api'
 import { computeCoachingSignals } from '../lib/coachingSignals'
-import { findLabelForWord, slugify, translateWord } from '../lib/wordLookup'
+import { slugify, translateWord } from '../lib/wordLookup'
 import { computeBadges } from '../lib/achievements'
 import { deriveProgress } from '../lib/progress'
 
 export default function LearnPracticePage() {
   const { t } = useTranslation()
   const [selectedWord, setSelectedWord] = useState(WORDS[0]?.word ?? '')
-  const { modelState, loading: modelLoading } = useModel()
+  const { connected, reportOutcome } = useBackend()
   const { progress, addAttempt } = useAttempts()
   const { sequence: referenceSequence } = useReferenceSequence(selectedWord)
 
@@ -50,9 +50,9 @@ export default function LearnPracticePage() {
     try {
       const normalized = normalizeTrimmedSequence(rawFrames)
       const sequence = resample(normalized, DEFAULT_TIMESTEPS)
-      const targetLabel = findLabelForWord(selectedWord, modelState?.labels)
 
-      const result = await predict(modelState, sequence, targetLabel)
+      const result = await recognizeSequence(sequence)
+      reportOutcome(true)
       const coachingResult = computeCoachingSignals(sequence, referenceSequence, result.confidence)
 
       setPrediction(result)
@@ -72,6 +72,7 @@ export default function LearnPracticePage() {
 
       setStatus('done')
     } catch (err) {
+      if (err instanceof BackendUnreachableError) reportOutcome(false)
       setErrorMsg(err.i18nKey ? t(err.i18nKey) : err.message)
       setStatus('error')
     }
@@ -85,7 +86,7 @@ export default function LearnPracticePage() {
     <>
       <BadgeUnlockToastStack badges={newBadges} onDismiss={dismissBadge} />
 
-      {!modelLoading && modelState?.isDemo && <DemoModeBanner />}
+      <ConnectionStatus connected={connected} />
 
       <WordPicker words={WORDS} selectedWord={selectedWord} onSelect={handleSelectWord} bestPerWord={progress.bestPerWord} />
 
@@ -99,9 +100,8 @@ export default function LearnPracticePage() {
           <h3 style={{ marginBottom: 10 }}>{t('practice.yourCamera')}</h3>
           <CameraSkeletonView
             onRecordingComplete={handleRecordingComplete}
-            disabled={status === 'predicting' || modelLoading}
+            disabled={status === 'predicting'}
           />
-          {modelLoading && <Loading label={t('practice.loadingModel')} />}
 
           {status === 'predicting' && <Loading label={t('practice.predicting')} />}
           {status === 'error' && (

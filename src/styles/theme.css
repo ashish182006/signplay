@@ -241,27 +241,40 @@ button {
   color: var(--ink-primary);
 }
 
-/* ---------- Demo mode banner ---------- */
+/* ---------- Backend connection indicator ---------- */
 
-.demo-banner {
-  display: flex;
+.connection-status {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 16px;
-  border-radius: var(--radius-md);
-  background: rgba(184, 121, 10, 0.14);
-  color: var(--status-demo);
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   margin-bottom: 18px;
-  border: 1px solid rgba(184, 121, 10, 0.3);
+  border: 1px solid transparent;
 }
-.demo-banner .dot {
+.connection-status .dot {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--status-demo);
   flex: none;
+}
+.connection-status.connected {
+  background: rgba(12, 163, 12, 0.12);
+  color: var(--status-good);
+  border-color: rgba(12, 163, 12, 0.3);
+}
+.connection-status.connected .dot {
+  background: var(--status-good);
+}
+.connection-status.offline {
+  background: rgba(208, 59, 59, 0.12);
+  color: var(--status-critical);
+  border-color: rgba(208, 59, 59, 0.3);
+}
+.connection-status.offline .dot {
+  background: var(--status-critical);
 }
 
 /* ---------- Cards / grid ---------- */

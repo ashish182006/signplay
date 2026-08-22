@@ -38,7 +38,6 @@
     "recordingProgressAria": "Recording progress",
     "referenceHeading": "Reference: {{word}}",
     "yourCamera": "Your camera",
-    "loadingModel": "Loading model…",
     "predicting": "Predicting…",
     "wordPickerAria": "Choose a word to practice",
     "referenceAria": "Reference sign for \"{{word}}\"",
@@ -199,7 +198,11 @@
     "copy": "Copy JSON"
   },
   "errors": {
-    "cameraUnsupported": "This browser does not support camera access (getUserMedia)."
+    "cameraUnsupported": "This browser does not support camera access (getUserMedia).",
+    "cantReachModel": "Can't reach the recognition backend — check your connection and try again."
   },
-  "demoBanner": "DEMO MODE — no trained model found at {{path}}, so predictions are simulated. Drop a real model in to go live (see {{readmePath}})."
+  "connection": {
+    "connected": "Model connected",
+    "offline": "Model offline"
+  }
 }

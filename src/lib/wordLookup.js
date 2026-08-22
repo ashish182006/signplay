@@ -1,8 +1,8 @@
-// Matches a raw label string (from /model/labels.json, i.e. whatever a
-// trained model actually outputs) back to its WORDS config entry, tolerant
-// of casing/punctuation differences ("Thank you" vs "thank_you" vs
-// "THANK-YOU") — the model's label order is the contract that matters, not
-// its exact string formatting.
+// Matches a raw label string (predicted_word, as returned by the backend's
+// POST /recognize response — see lib/api.js) back to its WORDS config entry,
+// tolerant of casing/punctuation differences ("Thank you" vs "thank_you" vs
+// "THANK-YOU") — the backend's exact string formatting isn't a contract,
+// only the underlying word it means is.
 
 export function slugify(text) {
   return String(text ?? '')
@@ -19,17 +19,11 @@ export function buildWordIndex(words) {
   return index
 }
 
-/** label: a raw string from labels.json. Returns the matching WORDS entry, or a minimal fallback if none matches. */
+/** label: a raw predicted_word string from the backend. Returns the matching WORDS entry, or a minimal fallback if none matches. */
 export function findWordForLabel(label, wordIndex) {
   const match = wordIndex.get(slugify(label))
   if (match) return match
   return { word: label, clip: '', motionDesc: '' }
-}
-
-/** The reverse direction: given a WORDS word and the model's raw labels list, find the label string that means it (falls back to the word itself if no label array is available yet, e.g. during demo mode with no labels.json). */
-export function findLabelForWord(word, labels) {
-  const target = slugify(word)
-  return labels?.find((label) => slugify(label) === target) ?? word
 }
 
 /**

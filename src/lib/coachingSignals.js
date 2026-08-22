@@ -1,6 +1,6 @@
 // Specific, per-signal coaching feedback — this is SEPARATE from the
-// model's recognition. The model (tfModel.js) says WHICH sign it thinks you
-// made; this file says HOW to improve it, by comparing the learner's
+// backend's recognition (see lib/api.js). The backend says WHICH sign it
+// thinks you made; this file says HOW to improve it, by comparing the learner's
 // landmark trajectory against a stored reference trajectory for the word
 // being practiced (see referenceStore.js / the Reference Recorder tool).
 // Both are shown together in the UI, never conflated.

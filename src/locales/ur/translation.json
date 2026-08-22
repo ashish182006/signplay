@@ -43,7 +43,6 @@
     "recordingProgressAria": "ریکارڈنگ کی پیش رفت",
     "referenceHeading": "حوالہ: {{word}}",
     "yourCamera": "آپ کا کیمرہ",
-    "loadingModel": "ماڈل لوڈ ہو رہا ہے…",
     "predicting": "پیش گوئی کی جا رہی ہے…",
     "wordPickerAria": "مشق کے لیے ایک لفظ منتخب کریں",
     "referenceAria": "\"{{word}}\" کے لیے حوالہ اشارہ",
@@ -204,7 +203,11 @@
     "copy": "JSON کاپی کریں"
   },
   "errors": {
-    "cameraUnsupported": "یہ براؤزر کیمرہ رسائی (getUserMedia) کو سپورٹ نہیں کرتا۔"
+    "cameraUnsupported": "یہ براؤزر کیمرہ رسائی (getUserMedia) کو سپورٹ نہیں کرتا۔",
+    "cantReachModel": "شناختی بیک اینڈ تک نہیں پہنچا جا سکا — اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔"
   },
-  "demoBanner": "ڈیمو موڈ — {{path}} پر کوئی تربیت یافتہ ماڈل نہیں ملا، اس لیے پیش گوئیاں مصنوعی ہیں۔ لائیو کرنے کے لیے ایک حقیقی ماڈل رکھیں (دیکھیں {{readmePath}})۔"
+  "connection": {
+    "connected": "ماڈل منسلک ہے",
+    "offline": "ماڈل آف لائن ہے"
+  }
 }

@@ -43,7 +43,6 @@
     "recordingProgressAria": "রেকর্ডিং অগ্রগতি",
     "referenceHeading": "রেফারেন্স: {{word}}",
     "yourCamera": "আপনার ক্যামেরা",
-    "loadingModel": "মডেল লোড হচ্ছে…",
     "predicting": "অনুমান করা হচ্ছে…",
     "wordPickerAria": "অনুশীলনের জন্য একটি শব্দ বেছে নিন",
     "referenceAria": "\"{{word}}\" এর জন্য রেফারেন্স সাইন",
@@ -204,7 +203,11 @@
     "copy": "JSON কপি করুন"
   },
   "errors": {
-    "cameraUnsupported": "এই ব্রাউজার ক্যামেরা অ্যাক্সেস (getUserMedia) সমর্থন করে না।"
+    "cameraUnsupported": "এই ব্রাউজার ক্যামেরা অ্যাক্সেস (getUserMedia) সমর্থন করে না।",
+    "cantReachModel": "শনাক্তকরণ ব্যাকএন্ডে পৌঁছানো যায়নি — আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।"
   },
-  "demoBanner": "ডেমো মোড — {{path}}-এ কোনো প্রশিক্ষিত মডেল পাওয়া যায়নি, তাই ভবিষ্যদ্বাণীগুলো সিমুলেটেড। লাইভ করতে একটি প্রকৃত মডেল যোগ করুন (দেখুন {{readmePath}})।"
+  "connection": {
+    "connected": "মডেল সংযুক্ত",
+    "offline": "মডেল অফলাইন"
+  }
 }

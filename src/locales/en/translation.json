@@ -49,7 +49,11 @@
     "unknownSign": "Unknown sign",
     "confidenceSuffix": "{{percent}} confidence",
     "matchesWord": "Matches the word you practiced ✓",
-    "practicingWord": "You were practicing \"{{word}}\""
+    "practicingWord": "You were practicing \"{{word}}\"",
+    "replayAudioAria": "Replay audio for \"{{word}}\""
+  },
+  "tts": {
+    "toggleAria": "Toggle word audio"
   },
   "coaching": {
     "meters": {

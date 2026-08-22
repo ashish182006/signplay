@@ -54,7 +54,11 @@
     "unknownSign": "ಅಜ್ಞಾತ ಸೈನ್",
     "confidenceSuffix": "{{percent}} ವಿಶ್ವಾಸ",
     "matchesWord": "ನೀವು ಅಭ್ಯಾಸ ಮಾಡಿದ ಪದದೊಂದಿಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತದೆ ✓",
-    "practicingWord": "ನೀವು \"{{word}}\" ಅಭ್ಯಾಸ ಮಾಡುತ್ತಿದ್ದೀರಿ"
+    "practicingWord": "ನೀವು \"{{word}}\" ಅಭ್ಯಾಸ ಮಾಡುತ್ತಿದ್ದೀರಿ",
+    "replayAudioAria": "\"{{word}}\" ಗಾಗಿ ಆಡಿಯೋ ಮತ್ತೆ ಪ್ಲೇ ಮಾಡಿ"
+  },
+  "tts": {
+    "toggleAria": "ಪದದ ಆಡಿಯೋ ಟಾಗಲ್ ಮಾಡಿ"
   },
   "coaching": {
     "meters": {

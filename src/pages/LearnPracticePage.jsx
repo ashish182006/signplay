@@ -18,12 +18,15 @@ import { computeCoachingSignals } from '../lib/coachingSignals'
 import { slugify, translateWord } from '../lib/wordLookup'
 import { computeBadges } from '../lib/achievements'
 import { deriveProgress } from '../lib/progress'
+import { playWordAudio } from '../lib/audio'
+import { useTtsEnabled } from '../hooks/useTtsEnabled'
 
 export default function LearnPracticePage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [selectedWord, setSelectedWord] = useState(WORDS[0]?.word ?? '')
   const { connected, reportOutcome } = useBackend()
   const { progress, addAttempt } = useAttempts()
+  const [ttsEnabled] = useTtsEnabled()
   const { sequence: referenceSequence } = useReferenceSequence(selectedWord)
 
   const [status, setStatus] = useState('idle') // idle | predicting | done | error
@@ -59,6 +62,12 @@ export default function LearnPracticePage() {
 
       const result = await recognizeSequence(sequence)
       reportOutcome(true)
+      // Speak the detected word — but never on "unknown"/below-threshold
+      // results (recognizeSequence() already sets isUnknown for those), and
+      // only if the learner hasn't muted word audio.
+      if (!result.isUnknown && ttsEnabled) {
+        playWordAudio(result.label, i18n.language)
+      }
       const coachingResult = computeCoachingSignals(sequence, referenceSequence, result.confidence)
 
       setPrediction(result)

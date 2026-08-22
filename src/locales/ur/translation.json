@@ -54,7 +54,11 @@
     "unknownSign": "نامعلوم اشارہ",
     "confidenceSuffix": "{{percent}} اعتماد",
     "matchesWord": "آپ کے مشق کیے گئے لفظ سے مماثل ہے ✓",
-    "practicingWord": "آپ \"{{word}}\" کی مشق کر رہے ہیں"
+    "practicingWord": "آپ \"{{word}}\" کی مشق کر رہے ہیں",
+    "replayAudioAria": "\"{{word}}\" کے لیے آڈیو دوبارہ چلائیں"
+  },
+  "tts": {
+    "toggleAria": "لفظ کا آڈیو ٹوگل کریں"
   },
   "coaching": {
     "meters": {

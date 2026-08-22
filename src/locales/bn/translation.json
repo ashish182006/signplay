@@ -54,7 +54,11 @@
     "unknownSign": "অজানা সাইন",
     "confidenceSuffix": "{{percent}} আত্মবিশ্বাস",
     "matchesWord": "আপনি যে শব্দ অনুশীলন করেছেন তার সাথে মিলে যায় ✓",
-    "practicingWord": "আপনি \"{{word}}\" অনুশীলন করছিলেন"
+    "practicingWord": "আপনি \"{{word}}\" অনুশীলন করছিলেন",
+    "replayAudioAria": "\"{{word}}\" এর জন্য অডিও আবার চালান"
+  },
+  "tts": {
+    "toggleAria": "শব্দ অডিও টগল করুন"
   },
   "coaching": {
     "meters": {

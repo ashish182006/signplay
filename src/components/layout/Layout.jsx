@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher } from './LanguageSwitcher'
+import { TtsToggle } from '../shared/TtsToggle'
 
 // "SignPlay", "SP", and the team credit are proper names/nouns — not
 // translated, same as a brand or a person's name never changes across
@@ -35,7 +36,10 @@ export function Layout() {
             ))}
           </ul>
         </nav>
-        <LanguageSwitcher />
+        <div className="topbar-controls">
+          <TtsToggle />
+          <LanguageSwitcher />
+        </div>
       </header>
 
       <main className="page-content">

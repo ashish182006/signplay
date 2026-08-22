@@ -54,7 +54,11 @@
     "unknownSign": "தெரியாத சைன்",
     "confidenceSuffix": "{{percent}} நம்பிக்கை",
     "matchesWord": "நீங்கள் பயிற்சி செய்த சொல்லுடன் பொருந்துகிறது ✓",
-    "practicingWord": "நீங்கள் \"{{word}}\" பயிற்சி செய்து கொண்டிருந்தீர்கள்"
+    "practicingWord": "நீங்கள் \"{{word}}\" பயிற்சி செய்து கொண்டிருந்தீர்கள்",
+    "replayAudioAria": "\"{{word}}\" க்கான ஆடியோவை மீண்டும் இயக்கவும்"
+  },
+  "tts": {
+    "toggleAria": "சொல் ஆடியோவை மாற்று"
   },
   "coaching": {
     "meters": {

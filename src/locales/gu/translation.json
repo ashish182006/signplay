@@ -54,7 +54,11 @@
     "unknownSign": "અજાણી સાઇન",
     "confidenceSuffix": "{{percent}} વિશ્વાસ",
     "matchesWord": "તમે અભ્યાસ કરેલા શબ્દ સાથે મેળ ખાય છે ✓",
-    "practicingWord": "તમે \"{{word}}\" નો અભ્યાસ કરી રહ્યા હતા"
+    "practicingWord": "તમે \"{{word}}\" નો અભ્યાસ કરી રહ્યા હતા",
+    "replayAudioAria": "\"{{word}}\" માટે ઑડિયો ફરીથી ચલાવો"
+  },
+  "tts": {
+    "toggleAria": "શબ્દ ઑડિયો ટૉગલ કરો"
   },
   "coaching": {
     "meters": {

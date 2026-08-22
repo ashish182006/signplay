@@ -54,7 +54,11 @@
     "unknownSign": "తెలియని సైన్",
     "confidenceSuffix": "{{percent}} విశ్వాసం",
     "matchesWord": "మీరు సాధన చేసిన పదంతో సరిపోలుతుంది ✓",
-    "practicingWord": "మీరు \"{{word}}\" సాధన చేస్తున్నారు"
+    "practicingWord": "మీరు \"{{word}}\" సాధన చేస్తున్నారు",
+    "replayAudioAria": "\"{{word}}\" కోసం ఆడియోను మళ్లీ ప్లే చేయండి"
+  },
+  "tts": {
+    "toggleAria": "పద ఆడియోను టోగుల్ చేయండి"
   },
   "coaching": {
     "meters": {
